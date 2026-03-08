@@ -55,6 +55,9 @@ return [
     'requests_fetched' => 'تم جلب الطلبات بنجاح',
     'contract_certificate_created' => 'تم إنشاء الشهادة العقدية بنجاح',
     'contract_certificate_already_requested' => 'تم طلب الشهادة العقدية بالفعل',
+    'certificate_request_in_process' => 'طلب الشهادة قيد المعالجة. سيتم إخطارك بمجرد جاهزيتها بعد الدفع.',
+    'contract_certificate_request_in_process' => 'طلب الشهادة العقدية قيد المعالجة. سيتم إخطارك بمجرد جاهزيتها بعد الدفع.',
+    'contract_certificate_already_paid' => 'تم دفع الشهادة العقدية بالفعل',
 
     // Translation
     'translation_updated' => 'تم تحديث الترجمة بنجاح',

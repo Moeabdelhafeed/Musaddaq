@@ -280,7 +280,7 @@ class EfawateerController extends Controller
         $bill->save();
 
         // 8) Handle service type specific logic
-        $bill->loadMissing(['user', 'certificate', 'contractCertificate', 'contract', 'payments']);
+        $bill->loadMissing(['user', 'certificate', 'contractCertificate', 'contract', 'payment']);
 
         if ($bill->service_type === 'certificate') {
             // Handle certificate payment logic

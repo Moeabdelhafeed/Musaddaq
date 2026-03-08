@@ -55,6 +55,9 @@ return [
     'requests_fetched' => 'Requests fetched successfully',
     'contract_certificate_created' => 'Contract certificate created successfully',
     'contract_certificate_already_requested' => 'Contract certificate already requested',
+    'certificate_request_in_process' => 'Certificate request is in process. You will be notified once it is ready after payment.',
+    'contract_certificate_request_in_process' => 'Contract certificate request is in process. You will be notified once it is ready after payment.',
+    'contract_certificate_already_paid' => 'Contract certificate already paid',
 
     // Translation
     'translation_updated' => 'Translation updated successfully',

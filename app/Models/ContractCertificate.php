@@ -8,8 +8,6 @@ class ContractCertificate extends Model
 {
     protected $fillable = ['contract_id', 'request_id', 'file'];
 
-    protected $hidden = ['file'];
-
     public function contract()
     {
         return $this->belongsTo(Contract::class, 'contract_id');

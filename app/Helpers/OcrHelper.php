@@ -24,6 +24,10 @@ class OcrHelper
                 $constraint->upsize();
             });
 
+            // ✅ Enhance image for OCR (Brightness & Contrast)
+            $img = $img->brightness(25);
+            $img = $img->contrast(15);
+
             // ✅ Temporary path for compressed image
             $tempPath = storage_path('app/temp_ocr_image.jpg');
 

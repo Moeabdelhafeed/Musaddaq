@@ -28,6 +28,8 @@ class AuthController extends Controller
 {
     // Set to true to return OTP in response instead of sending SMS
     protected $testing = false;
+    protected $enableAccountDeletion = true;
+    protected $showDeleteButton = true;
 
     public function register(Request $request)
     {
@@ -503,5 +505,27 @@ class AuthController extends Controller
 
     }
 
+    public function showDeleteAccount(Request $request)
+    {
+        return ApiResponse::success(['show_delete' => $this->showDeleteButton], null);
+    }
+
+    public function deleteAccount(Request $request)
+    {
+        if (!$this->enableAccountDeletion) {
+            return ApiResponse::error(__('api.account_deletion_disabled') ?? 'Account deletion is currently disabled.', null, 403);
+        }
+
+        $user = $request->user();
+
+        if (!$user) {
+            return ApiResponse::error(__('api.user_not_found'), null, 404);
+        }
+
+        $user->tokens()->delete();
+        $user->delete();
+
+        return ApiResponse::success(null, __('api.account_deleted_successfully') ?? 'Account deleted successfully.');
+    }
 
 }

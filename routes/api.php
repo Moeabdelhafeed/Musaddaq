@@ -31,7 +31,7 @@ Route::get('/user', function (Request $request) {
 
     $user = $request->user();
 
-    return response()->json(['user' => $user->fresh()], 200);
+    return ApiResponse::success($user->fresh(), 'User data');
 })->middleware('auth:sanctum', 'user');
 
 
@@ -117,6 +117,10 @@ Route::group(['prefix' => 'user'], function () {
 
     // notifications
     Route::get('/notifications', [NotificationController::class, 'getNotifications'])->middleware(['auth:sanctum', 'user']);
+
+    // account deletion
+    Route::get('/show-delete-account', [UserAuthController::class, 'showDeleteAccount']);
+    Route::post('/delete-account', [UserAuthController::class, 'deleteAccount'])->middleware(['auth:sanctum', 'user']);
 
 });
 

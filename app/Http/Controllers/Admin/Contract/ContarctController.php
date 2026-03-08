@@ -41,7 +41,24 @@ class ContarctController extends Controller
 
 
         if ($request->title) {
-            $query->where('owner.name', 'like', '%' . $request->title . '%')->orWhere('tenant.name', 'like', '%' . $request->title . '%')->orWhere('owner_phone_number', 'like', '%' . $request->title . '%')->orWhere('tenant_phone_number', 'like', '%' . $request->title . '%')->orWhere('asset_number', 'like', '%' . $request->title . '%')->orWhere('exact_location', 'like', '%' . $request->title . '%');
+            $query->where(function ($q) use ($request) {
+                $q->whereHas('owner', function ($q) use ($request) {
+                    $q->where('name', 'like', '%' . $request->title . '%')
+                        ->orWhere('name_ar', 'like', '%' . $request->title . '%')
+                        ->orWhere('national_id', 'like', '%' . $request->title . '%')
+                        ->orWhere('phone_number', 'like', '%' . $request->title . '%');
+                })
+                    ->orWhereHas('tenant', function ($q) use ($request) {
+                        $q->where('name', 'like', '%' . $request->title . '%')
+                            ->orWhere('name_ar', 'like', '%' . $request->title . '%')
+                            ->orWhere('national_id', 'like', '%' . $request->title . '%')
+                            ->orWhere('phone_number', 'like', '%' . $request->title . '%');
+                    })
+                    ->orWhere('owner_phone_number', 'like', '%' . $request->title . '%')
+                    ->orWhere('tenant_phone_number', 'like', '%' . $request->title . '%')
+                    ->orWhere('asset_number', 'like', '%' . $request->title . '%')
+                    ->orWhere('exact_location', 'like', '%' . $request->title . '%');
+            });
         }
 
 
