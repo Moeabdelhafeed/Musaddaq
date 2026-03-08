@@ -29,7 +29,7 @@ class AuthController extends Controller
     // Set to true to return OTP in response instead of sending SMS
     protected $testing = false;
     protected $enableAccountDeletion = true;
-    protected $showDeleteButton = true;
+    protected $showDeleteButton = false;
 
     public function register(Request $request)
     {

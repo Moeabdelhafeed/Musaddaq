@@ -15,6 +15,8 @@ return [
     'forgot_password_changed' => 'Forgot password changed successfully',
     'invalid_old_password' => 'Invalid old password',
     'password_changed' => 'Password changed successfully',
+    'account_deleted_successfully' => 'Account deleted successfully',
+    'account_deletion_disabled' => 'Account deletion is currently disabled',
 
     // Admin/User access
     'unauthorized_admin' => 'Unauthorized Admin',

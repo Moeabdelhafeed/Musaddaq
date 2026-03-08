@@ -15,6 +15,8 @@ return [
     'forgot_password_changed' => 'تم تغيير كلمة المرور بنجاح',
     'invalid_old_password' => 'كلمة المرور القديمة غير صحيحة',
     'password_changed' => 'تم تغيير كلمة المرور بنجاح',
+    'account_deleted_successfully' => 'تم حذف الحساب بنجاح',
+    'account_deletion_disabled' => 'حذف الحساب معطل حالياً',
 
     // Admin/User access
     'unauthorized_admin' => 'وصول غير مصرح به للمشرف',
