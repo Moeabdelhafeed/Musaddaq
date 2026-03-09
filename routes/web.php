@@ -36,6 +36,18 @@ Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login.form
 // logout
 Route::post('/logout', [AuthController::class, 'logout'])->middleware(['auth', 'admin'])->name('logout');
 
+// privacy policy
+Route::get('/privacy-policy', function () {
+    return view('privacy-policy');
+})->name('privacy-policy');
+
+// delete account link
+Route::get('/delete-account', function () {
+    return view('delete-account');
+})->name('delete-account');
+
+
+
 // dashboard
 Route::get('/', [AuthController::class, 'dashboard'])->middleware(['auth', 'admin'])->name('admin.dashboard');
 
