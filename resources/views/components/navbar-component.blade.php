@@ -284,6 +284,48 @@
 				</a>
 			</li>
 
+			<!-- Delegations -->
+			<li class="hover:bg-gray-100">
+				<a
+					href="{{ route('admin.delegations.index') }}"
+					class="{{ request()->routeIs('admin.delegations.*') ? 'text-web-primary bg-web-primary/5 rounded-md' : '' }} h-16 px-3 group-hover:px-6 flex justify-center group-hover:justify-start items-center w-full focus:text-web-primary transition-all duration-300">
+					<svg
+						class="h-5 w-5 flex-shrink-0"
+						xmlns="http://www.w3.org/2000/svg"
+						width="24"
+						height="24"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round">
+						<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+						<circle cx="9" cy="7" r="4"></circle>
+						<path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+						<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+					</svg>
+					<span class="ms-3 hidden group-hover:block transition-all duration-300 whitespace-nowrap">{{ __('admin.delegations') }}</span>
+				</a>
+			</li>
+
+			<!-- FAQ Chat -->
+			<li class="hover:bg-gray-100">
+				<a
+					href="{{ route('admin.faqs.index') }}"
+					class="{{ request()->routeIs('admin.faqs.*') ? 'text-web-primary bg-web-primary/5 rounded-md' : '' }} h-16 px-3 group-hover:px-6 flex justify-center group-hover:justify-start items-center w-full focus:text-web-primary transition-all duration-300">
+					<svg
+						class="h-5 w-5 flex-shrink-0"
+						fill="none"
+						stroke="currentColor"
+						viewBox="0 0 24 24"
+						xmlns="http://www.w3.org/2000/svg">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+					</svg>
+					<span class="ms-3 hidden group-hover:block transition-all duration-300 whitespace-nowrap">{{ __('admin.faq_chat') }}</span>
+				</a>
+			</li>
+
 			<!-- Translations -->
 			<li class="hover:bg-gray-100">
 				<a

@@ -19,6 +19,8 @@ use App\Http\Controllers\Admin\User\UserController;
 use App\Http\Controllers\Admin\Translations\TranslationsController;
 use App\Http\Controllers\Admin\Request\RequestController;
 use App\Http\Controllers\Admin\Prices\PriceController;
+use App\Http\Controllers\Admin\Delegation\DelegationController as AdminDelegationController;
+use App\Http\Controllers\Admin\Faq\FaqController as AdminFaqController;
 use App\Http\Controllers\User\Certificate\CertificateController;
 use App\Models\User;
 use App\Notifications\TestNoti;
@@ -131,8 +133,21 @@ Route::put('/pages/{id}', [PagesController::class, 'update'])->middleware(['auth
 Route::delete('/pages/destroy/{id}', [PagesController::class, 'destroy'])->middleware(['auth', 'admin'])->name('admin.pages.destroy');
 Route::post('/pages/generate-slug', [PagesController::class, 'generateSlug'])->middleware(['auth', 'admin'])->name('admin.pages.generate-slug');
 
+// delegations
+Route::get('/delegations', [AdminDelegationController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.delegations.index');
+Route::get('/delegations/{id}', [AdminDelegationController::class, 'show'])->middleware(['auth', 'admin'])->name('admin.delegations.show');
+
 // prices
 Route::get('/prices', [PriceController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.prices.index');
 Route::put('/prices/{id}', [PriceController::class, 'update'])->middleware(['auth', 'admin'])->name('admin.prices.update');
+
+// faqs
+Route::get('/faqs', [AdminFaqController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.faqs.index');
+Route::post('/faqs', [AdminFaqController::class, 'store'])->middleware(['auth', 'admin'])->name('admin.faqs.store');
+Route::put('/faqs/{id}', [AdminFaqController::class, 'update'])->middleware(['auth', 'admin'])->name('admin.faqs.update');
+Route::delete('/faqs/destroy/{id}', [AdminFaqController::class, 'destroy'])->middleware(['auth', 'admin'])->name('admin.faqs.destroy');
+Route::post('/faqs/categories', [AdminFaqController::class, 'storeCategory'])->middleware(['auth', 'admin'])->name('admin.faqs.categories.store');
+Route::put('/faqs/categories/{id}', [AdminFaqController::class, 'updateCategory'])->middleware(['auth', 'admin'])->name('admin.faqs.categories.update');
+Route::delete('/faqs/categories/destroy/{id}', [AdminFaqController::class, 'destroyCategory'])->middleware(['auth', 'admin'])->name('admin.faqs.categories.destroy');
 
 

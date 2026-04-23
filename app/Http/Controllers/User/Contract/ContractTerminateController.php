@@ -34,6 +34,15 @@ class ContractTerminateController extends Controller
             return ApiResponse::error(__('api.contract_not_found'), null, 404);
         }
 
+        // Block owner termination of delegation contracts while parent delegation not yet terminated
+        if (
+            $contract->delegation_id
+            && $request->user()->id == $contract->owner_id
+            && optional($contract->delegation)->status !== 'terminated'
+        ) {
+            return ApiResponse::error(__('api.cannot_terminate_delegation_contract_as_owner'), null, 400);
+        }
+
         $terminate = $contract->terminate;
 
         if ($terminate) {

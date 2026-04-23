@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
             PriceSeeder::class,
             PagesSeeder::class,
             ContractSeeder::class,
+            FaqSeeder::class,
         ]);
     }
 }

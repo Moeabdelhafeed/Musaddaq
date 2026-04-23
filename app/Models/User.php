@@ -154,4 +154,19 @@ class User extends Authenticatable
     {
         return $this->hasMany(Notification::class);
     }
+
+    public function delegationsAsOwner()
+    {
+        return $this->hasMany(Delegation::class, 'owner_id');
+    }
+
+    public function delegationsAsDelegate()
+    {
+        return $this->hasMany(Delegation::class, 'delegate_id');
+    }
+
+    public function contractsAsDelegate()
+    {
+        return $this->hasMany(Contract::class, 'created_by_delegate_id');
+    }
 }

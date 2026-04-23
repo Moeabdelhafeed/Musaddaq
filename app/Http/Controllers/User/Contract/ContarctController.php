@@ -21,14 +21,20 @@ class ContarctController extends Controller
     {
         $request->validate([
             'paginate' => 'nullable|integer|min:1',
-            'status' => 'nullable|string|in:null,pending,active,declined,terminated,completed,terminating,not_started',
+            'status' => 'nullable|string|in:null,pending,active,declined,terminated,completed,terminating,not_started,delegate',
             'status_group' => 'nullable|string|in:active_contracts,inactive_contracts',
             'sort' => 'nullable|string|in:asc,desc',
         ]);
 
         $user = $request->user();
 
-        $contracts = $user->contracts()->with('owner', 'tenant', 'governorate', 'district', 'village', 'plot', 'neighborhood', 'assetType', 'paymentTerm');
+        $contracts = $user->contracts()->with('owner', 'tenant', 'governorate', 'district', 'village', 'plot', 'neighborhood', 'assetType', 'paymentTerm', 'delegation', 'createdByDelegate');
+
+        // status=delegate → only contracts currently managed by a delegate (terminated-delegation contracts revert to normal)
+        if ($request->status === 'delegate') {
+            $contracts->whereNotNull('created_by_delegate_id');
+        }
+        // else: no filter → returns ALL contracts (direct + delegation)
 
         // Handle status_group parameter
         if ($request->status_group) {
@@ -40,7 +46,7 @@ class ContarctController extends Controller
             }
         }
         // Handle individual status parameter (only if status_group is not set)
-        elseif ($request->status && $request->status !== 'null') {
+        elseif ($request->status && $request->status !== 'null' && $request->status !== 'delegate') {
             if ($request->status === 'terminating') {
                 $contracts->whereHas('terminate', function ($q) {
                     $q->where(function ($q) {
@@ -85,6 +91,7 @@ class ContarctController extends Controller
                         ->where('tenant_terminated', true);
                 });
             })->count(),
+            'delegate' => $user->contracts()->whereNotNull('created_by_delegate_id')->count(),
         ];
 
         return ApiResponse::success([

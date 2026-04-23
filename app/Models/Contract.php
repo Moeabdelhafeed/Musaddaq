@@ -7,7 +7,7 @@ use Carbon\Carbon;
 
 class Contract extends Model
 {
-    protected $fillable = ['owner_id', 'owner_phone_number', 'type_id', 'tenant_phone_number', 'tenant_id', 'governorate_id', 'district_id', 'village_id', 'plot_id', 'neighborhood_id', 'exact_location', 'asset_number', 'asset_type_id', 'start_date', 'duration', 'payment_term_id', 'payment_amount', 'status', 'terms', 'owner_signature', 'tenant_signature'];
+    protected $fillable = ['owner_id', 'owner_phone_number', 'type_id', 'tenant_phone_number', 'tenant_id', 'governorate_id', 'district_id', 'village_id', 'plot_id', 'neighborhood_id', 'exact_location', 'asset_number', 'asset_type_id', 'start_date', 'duration', 'payment_term_id', 'payment_amount', 'status', 'terms', 'owner_signature', 'tenant_signature', 'delegation_id', 'created_by_delegate_id'];
 
     protected $casts = [
         'terms' => 'array',
@@ -118,5 +118,20 @@ class Contract extends Model
     public function requests()
     {
         return $this->hasMany(Requests::class);
+    }
+
+    public function delegation()
+    {
+        return $this->belongsTo(Delegation::class);
+    }
+
+    public function createdByDelegate()
+    {
+        return $this->belongsTo(User::class, 'created_by_delegate_id');
+    }
+
+    public function getIsViaDelegationAttribute()
+    {
+        return !is_null($this->delegation_id);
     }
 }

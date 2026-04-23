@@ -89,10 +89,47 @@ return [
 
 
 
+    // Delegation
+    'delegation_created' => 'Delegation created successfully',
+    'delegation_not_found' => 'Delegation not found',
+    'delegation_signed' => 'Delegation signed successfully',
+    'delegation_suspended' => 'Delegation suspended successfully',
+    'delegation_reactivated' => 'Delegation reactivated successfully',
+    'delegation_terminated' => 'Delegation terminated successfully',
+    'delegation_not_pending' => 'Delegation is not pending',
+    'delegation_not_active' => 'Delegation is not active',
+    'delegation_not_suspended' => 'Delegation is not suspended',
+    'delegation_already_terminated' => 'Delegation is already terminated',
+    'delegation_not_found_or_inactive' => 'Delegation not found or not active',
+    'cannot_delegate_to_yourself' => 'Cannot create delegation to yourself',
+    'cannot_delegate_to_admin' => 'Cannot create delegation to admin',
+    'delegate_not_verified' => 'Delegate is not verified',
+    'property_already_delegated' => 'One or more properties are already assigned to an active delegation',
+    'property_not_in_delegation' => 'Selected property is not assigned to this delegation',
+    'cannot_create_contract_with_owner' => 'Cannot create contract with the property owner',
+    'no_active_delegation' => 'No active delegation found',
+    'unauthorized_delegation' => 'You are not authorized to manage this delegation',
+    'delegation_id_required' => 'Delegation ID is required',
+    'contract_created' => 'Contract created successfully',
+    'cannot_terminate_delegation_contract_as_owner' => 'Cannot terminate a delegation contract as owner. Terminate the delegation first.',
+    'delegation_has_active_contract' => 'This delegation already has an active contract',
+    'delegation_declined' => 'Delegation declined successfully',
+    'delegation_cannot_decline' => 'Delegation cannot be declined in its current status',
+    'delegation_termination_requested' => 'Delegation termination requested. Waiting for the other party to decide.',
+    'delegation_termination_accepted' => 'Delegation termination accepted',
+    'delegation_termination_rejected' => 'Delegation termination rejected',
+    'delegation_termination_already_requested' => 'You already requested termination for this delegation',
+    'delegation_not_terminating' => 'No pending termination request on this delegation',
+    'cannot_decide_own_delegation_termination_request' => 'Cannot decide your own delegation termination request',
+
+    // FAQ
+    'faqs_fetched' => 'FAQs fetched successfully',
+
     // SMS Messages
     'otp_message' => 'Your verification code is: :otp',
     'contract_created_owner_sms' => 'Contract created successfully',
     'contract_created_tenant_sms' => 'A new contract has been created for you',
+    'delegate_contract_created_owner_sms' => 'A new contract has been created by your delegate',
     'certificate_link_msg' => 'Certificate created successfully. Link: :link',
     'contract_certificate_link_msg' => 'Contract certificate created successfully. Link: :link',
 
@@ -149,6 +186,46 @@ return [
         'contract_created' => [
             'title' => 'Contract Created',
             'body' => 'Your contract has been created successfully.',
+        ],
+        'delegation_created' => [
+            'title' => 'New Delegation Request',
+            'body' => 'You have received a new delegation request.',
+        ],
+        'delegation_activated' => [
+            'title' => 'Delegation Activated',
+            'body' => 'Your delegation has been activated.',
+        ],
+        'delegation_suspended' => [
+            'title' => 'Delegation Suspended',
+            'body' => 'Your delegation has been suspended by the property owner.',
+        ],
+        'delegation_terminated' => [
+            'title' => 'Delegation Terminated',
+            'body' => 'Your delegation has been terminated by the property owner.',
+        ],
+        'delegation_terminated_tenant' => [
+            'title' => 'Contract Management Changed',
+            'body' => 'Your contract management has been transferred to the property owner.',
+        ],
+        'delegate_contract_created' => [
+            'title' => 'New Contract by Delegate',
+            'body' => 'Your delegate has created a new rental contract on your behalf.',
+        ],
+        'delegation_modified' => [
+            'title' => 'Delegation Modified',
+            'body' => 'Your delegation agreement has been modified by the property owner.',
+        ],
+        'delegation_declined' => [
+            'title' => 'Delegation Declined',
+            'body' => 'The delegate declined your delegation request.',
+        ],
+        'delegation_termination_request' => [
+            'title' => 'Delegation Termination Requested',
+            'body' => 'A termination request has been submitted on your delegation. Please review and decide.',
+        ],
+        'delegation_termination_rejected' => [
+            'title' => 'Delegation Termination Rejected',
+            'body' => 'The other party rejected the termination request. Delegation remains active.',
         ],
     ],
 ];

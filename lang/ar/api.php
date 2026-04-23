@@ -88,10 +88,47 @@ return [
 
 
 
+    // Delegation
+    'delegation_created' => 'تم إنشاء التوكيل بنجاح',
+    'delegation_not_found' => 'التوكيل غير موجود',
+    'delegation_signed' => 'تم توقيع التوكيل بنجاح',
+    'delegation_suspended' => 'تم تعليق التوكيل بنجاح',
+    'delegation_reactivated' => 'تم إعادة تفعيل التوكيل بنجاح',
+    'delegation_terminated' => 'تم إنهاء التوكيل بنجاح',
+    'delegation_not_pending' => 'التوكيل ليس في حالة انتظار',
+    'delegation_not_active' => 'التوكيل غير فعال',
+    'delegation_not_suspended' => 'التوكيل غير معلق',
+    'delegation_already_terminated' => 'التوكيل منتهي بالفعل',
+    'delegation_not_found_or_inactive' => 'التوكيل غير موجود أو غير فعال',
+    'cannot_delegate_to_yourself' => 'لا يمكن إنشاء توكيل لنفسك',
+    'cannot_delegate_to_admin' => 'لا يمكن إنشاء توكيل للمشرف',
+    'delegate_not_verified' => 'الوكيل غير موثق',
+    'property_already_delegated' => 'واحد أو أكثر من العقارات مخصصة بالفعل لتوكيل فعال',
+    'property_not_in_delegation' => 'العقار المحدد غير مخصص لهذا التوكيل',
+    'cannot_create_contract_with_owner' => 'لا يمكن إنشاء عقد مع مالك العقار',
+    'no_active_delegation' => 'لا يوجد توكيل فعال',
+    'unauthorized_delegation' => 'غير مصرح لك بإدارة هذا التوكيل',
+    'delegation_id_required' => 'معرف التوكيل مطلوب',
+    'contract_created' => 'تم إنشاء العقد بنجاح',
+    'cannot_terminate_delegation_contract_as_owner' => 'لا يمكنك إنهاء عقد توكيل كمالك. يجب إنهاء التوكيل أولاً.',
+    'delegation_has_active_contract' => 'هذا التوكيل لديه عقد فعال بالفعل',
+    'delegation_declined' => 'تم رفض التوكيل بنجاح',
+    'delegation_cannot_decline' => 'لا يمكن رفض التوكيل في حالته الحالية',
+    'delegation_termination_requested' => 'تم طلب إنهاء التوكيل. بانتظار قرار الطرف الآخر.',
+    'delegation_termination_accepted' => 'تم قبول إنهاء التوكيل',
+    'delegation_termination_rejected' => 'تم رفض إنهاء التوكيل',
+    'delegation_termination_already_requested' => 'لقد قمت بطلب إنهاء هذا التوكيل بالفعل',
+    'delegation_not_terminating' => 'لا يوجد طلب إنهاء معلق لهذا التوكيل',
+    'cannot_decide_own_delegation_termination_request' => 'لا يمكنك اتخاذ قرار بشأن طلب الإنهاء الذي قدمته',
+
     // SMS Messages
+    // FAQ
+    'faqs_fetched' => 'تم جلب الأسئلة الشائعة بنجاح',
+
     'otp_message' => 'رمز التحقق الخاص بك هو: :otp',
     'contract_created_owner_sms' => 'تم إنشاء العقد بنجاح',
     'contract_created_tenant_sms' => 'تم إنشاء عقد جديد لك',
+    'delegate_contract_created_owner_sms' => 'تم إنشاء عقد جديد بواسطة وكيلك',
     'certificate_link_msg' => 'تم إنشاء الشهادة بنجاح. الرابط: :link',
     'contract_certificate_link_msg' => 'تم إنشاء الشهادة العقدية بنجاح. الرابط: :link',
 
@@ -148,6 +185,46 @@ return [
         'contract_created' => [
             'title' => 'تم إنشاء العقد',
             'body' => 'تم إنشاء العقد الخاص بك بنجاح.',
+        ],
+        'delegation_created' => [
+            'title' => 'طلب توكيل جديد',
+            'body' => 'لقد تلقيت طلب توكيل جديد.',
+        ],
+        'delegation_activated' => [
+            'title' => 'تم تفعيل التوكيل',
+            'body' => 'تم تفعيل التوكيل الخاص بك.',
+        ],
+        'delegation_suspended' => [
+            'title' => 'تم تعليق التوكيل',
+            'body' => 'تم تعليق التوكيل الخاص بك من قبل مالك العقار.',
+        ],
+        'delegation_terminated' => [
+            'title' => 'تم إنهاء التوكيل',
+            'body' => 'تم إنهاء التوكيل الخاص بك من قبل مالك العقار.',
+        ],
+        'delegation_terminated_tenant' => [
+            'title' => 'تغيير إدارة العقد',
+            'body' => 'تم نقل إدارة عقدك إلى مالك العقار.',
+        ],
+        'delegate_contract_created' => [
+            'title' => 'عقد جديد من الوكيل',
+            'body' => 'قام وكيلك بإنشاء عقد إيجار جديد نيابة عنك.',
+        ],
+        'delegation_modified' => [
+            'title' => 'تم تعديل التوكيل',
+            'body' => 'تم تعديل اتفاقية التوكيل الخاصة بك من قبل مالك العقار.',
+        ],
+        'delegation_declined' => [
+            'title' => 'تم رفض التوكيل',
+            'body' => 'قام الوكيل برفض طلب التوكيل الخاص بك.',
+        ],
+        'delegation_termination_request' => [
+            'title' => 'طلب إنهاء توكيل',
+            'body' => 'تم تقديم طلب إنهاء لتوكيلك. يرجى المراجعة واتخاذ قرار.',
+        ],
+        'delegation_termination_rejected' => [
+            'title' => 'تم رفض إنهاء التوكيل',
+            'body' => 'قام الطرف الآخر برفض طلب الإنهاء. التوكيل لا يزال فعالاً.',
         ],
     ],
 ];

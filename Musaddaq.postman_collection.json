@@ -1,0 +1,1721 @@
+{
+  "info": {
+    "_postman_id": "f1a2b3c4-d5e6-7890-abcd-ef1234567890",
+    "name": "Musaddaq",
+    "description": "Complete API collection for the Musaddaq rental contract management platform.\n\n## Authentication\n- All API requests require `X-API-TOKEN` header\n- All requests require `Accept-Language` header (`en` or `ar`)\n- Protected routes require Bearer token from login\n\n## Environment Variables\n- `{{base_url}}` — Base URL (e.g. http://localhost:8000)\n- `{{X-API-TOKEN}}` — API token for server authentication\n- `{{authorization_token}}` — Bearer token from login response\n- `{{phone_number}}` — User phone number\n- `{{password}}` — User password\n- `{{password_confirmation}}` — Password confirmation\n- `{{policy_agreed}}` — Policy agreement flag\n- `{{remember_me}}` — Remember me flag\n- `{{user_id}}` — User ID\n- `{{name}}` — User name",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "phone_number", "value": "{{phone_number}}", "type": "text" },
+                { "key": "password", "value": "{{password}}", "type": "text" },
+                { "key": "password_confirmation", "value": "{{password_confirmation}}", "type": "text" },
+                { "key": "fcm_token", "value": "fcm_token_here", "type": "text" },
+                { "key": "policy_agreed", "value": "{{policy_agreed}}", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "register"]
+            },
+            "description": "Register a new user account. Returns a Sanctum token valid for 1 day.\n\nNo authentication required."
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "phone_number", "value": "{{phone_number}}", "type": "text" },
+                { "key": "password", "value": "{{password}}", "type": "text" },
+                { "key": "fcm_token", "value": "fcm_token_here", "type": "text" },
+                { "key": "remember_me", "value": "{{remember_me}}", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "login"]
+            },
+            "description": "Login with phone number and password. Returns Bearer token.\n\nNo authentication required."
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/logout",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "logout"]
+            },
+            "description": "Logout the authenticated user. Revokes the current token.\n\nRequires: auth:sanctum, user"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user"]
+            },
+            "description": "Get authenticated user data.\n\nRequires: auth:sanctum, user"
+          },
+          "response": []
+        },
+        {
+          "name": "Send OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/send-otp",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "send-otp"]
+            },
+            "description": "Send OTP to the user's phone number for verification.\n\nRequires: auth:sanctum, user"
+          },
+          "response": []
+        },
+        {
+          "name": "Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "otp", "value": "123456", "type": "text" },
+                { "key": "remember_me", "value": "{{remember_me}}", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/verify-otp",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "verify-otp"]
+            },
+            "description": "Verify the OTP sent to the user's phone number.\n\nRequires: auth:sanctum, user"
+          },
+          "response": []
+        },
+        {
+          "name": "Check ID (OCR)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "id", "type": "file", "src": "", "description": "National ID image. Max 5MB." }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/check-id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "check-id"]
+            },
+            "description": "Upload national ID image for OCR verification.\n\nRequires: auth:sanctum, user, otp"
+          },
+          "response": []
+        },
+        {
+          "name": "Confirm ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "id", "type": "file", "src": "", "description": "National ID image. Max 5MB." }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/confirm-id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "confirm-id"]
+            },
+            "description": "Confirm national ID verification via OCR.\n\nRequires: auth:sanctum, user, otp"
+          },
+          "response": []
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "phone_number", "value": "{{phone_number}}", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/forgot-password",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "forgot-password"]
+            },
+            "description": "Initiate forgot password flow. Sends OTP to phone number.\n\nNo authentication required."
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Forgot Password OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "phone_number", "value": "{{phone_number}}", "type": "text" },
+                { "key": "otp", "value": "123456", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/verify-forgot-password",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "verify-forgot-password"]
+            },
+            "description": "Verify the OTP sent for forgot password.\n\nNo authentication required."
+          },
+          "response": []
+        },
+        {
+          "name": "Change Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "phone_number", "value": "{{phone_number}}", "type": "text" },
+                { "key": "otp", "value": "123456", "type": "text" },
+                { "key": "password", "value": "{{password}}", "type": "text" },
+                { "key": "password_confirmation", "value": "{{password_confirmation}}", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/change-forgot-password",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "change-forgot-password"]
+            },
+            "description": "Reset password after verifying forgot password OTP.\n\nNo authentication required."
+          },
+          "response": []
+        },
+        {
+          "name": "Change Phone (Send OTP)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "new_phone_number", "value": "0797654321", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/change-phone",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "change-phone"]
+            },
+            "description": "Initiate phone number change. Sends OTP to the new phone number.\n\nRequires: auth:sanctum, user, otp"
+          },
+          "response": []
+        },
+        {
+          "name": "Change Phone Number (Verify OTP)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "otp", "value": "123456", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/change-phone-number",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "change-phone-number"]
+            },
+            "description": "Confirm phone number change with OTP.\n\nRequires: auth:sanctum, user, otp"
+          },
+          "response": []
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "old_password", "value": "{{password}}", "type": "text" },
+                { "key": "password", "value": "NewPassword123#", "type": "text" },
+                { "key": "password_confirmation", "value": "NewPassword123#", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/change-password",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "change-password"]
+            },
+            "description": "Change password for authenticated user.\n\nRequires: auth:sanctum, user"
+          },
+          "response": []
+        },
+        {
+          "name": "Show Delete Account",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/show-delete-account",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "show-delete-account"]
+            },
+            "description": "Show account deletion information.\n\nNo authentication required."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/delete-account",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delete-account"]
+            },
+            "description": "Permanently delete the user account.\n\nRequires: auth:sanctum, user"
+          },
+          "response": []
+        }
+      ],
+      "description": "Authentication endpoints: register, login, logout, OTP verification, ID verification, password management, phone change, and account deletion."
+    },
+    {
+      "name": "Locations",
+      "item": [
+        {
+          "name": "Get Governorates",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/locations/governorates",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "locations", "governorates"]
+            },
+            "description": "Get all governorates.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Districts",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/locations/districts?governorate_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "locations", "districts"],
+              "query": [
+                { "key": "governorate_id", "value": "1", "description": "Required. Filter by governorate." }
+              ]
+            },
+            "description": "Get districts for a governorate.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Villages",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/locations/villages?district_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "locations", "villages"],
+              "query": [
+                { "key": "district_id", "value": "1", "description": "Required. Filter by district." }
+              ]
+            },
+            "description": "Get villages for a district.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Plots",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/locations/plots?village_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "locations", "plots"],
+              "query": [
+                { "key": "village_id", "value": "1", "description": "Required. Filter by village." }
+              ]
+            },
+            "description": "Get plots for a village.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Neighborhoods",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/locations/neighborhoods?plot_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "locations", "neighborhoods"],
+              "query": [
+                { "key": "plot_id", "value": "1", "description": "Required. Filter by plot." }
+              ]
+            },
+            "description": "Get neighborhoods for a plot.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        }
+      ],
+      "description": "Location hierarchy: Governorate > District > Village > Plot > Neighborhood"
+    },
+    {
+      "name": "Contract Config",
+      "item": [
+        {
+          "name": "Get Asset Types",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/asset-types",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "asset-types"]
+            },
+            "description": "Get all asset types.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Contract Types",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/types",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "types"]
+            },
+            "description": "Get all contract types.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Contract Terms",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/contract-terms?asset_type_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "contract-terms"],
+              "query": [
+                { "key": "asset_type_id", "value": "1", "description": "Required. Filter by asset type." }
+              ]
+            },
+            "description": "Get contract terms for an asset type.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Payment Terms",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/payment-terms",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "payment-terms"]
+            },
+            "description": "Get all payment terms.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        }
+      ],
+      "description": "Contract configuration data."
+    },
+    {
+      "name": "Contracts (Owner)",
+      "item": [
+        {
+          "name": "Check User (Tenant)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "phone_number", "value": "{{phone_number}}", "type": "text" },
+                { "key": "national_id", "value": "9901234567", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/check-user",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "check-user"]
+            },
+            "description": "Verify a tenant user exists by phone and national ID.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Contract",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "tenant_id", "value": "{{user_id}}", "type": "text" },
+                { "key": "governorate_id", "value": "1", "type": "text" },
+                { "key": "district_id", "value": "1", "type": "text" },
+                { "key": "village_id", "value": "1", "type": "text" },
+                { "key": "plot_id", "value": "1", "type": "text" },
+                { "key": "neighborhood_id", "value": "1", "type": "text" },
+                { "key": "type_id", "value": "1", "type": "text" },
+                { "key": "exact_location", "value": "Building 5, Floor 3", "type": "text" },
+                { "key": "asset_number", "value": "A-001", "type": "text" },
+                { "key": "asset_type_id", "value": "1", "type": "text" },
+                { "key": "start_date", "value": "2026-05-01", "type": "text" },
+                { "key": "duration", "value": "12", "description": "Duration in months", "type": "text" },
+                { "key": "payment_term_id", "value": "1", "type": "text" },
+                { "key": "payment_amount", "value": "500", "type": "text" },
+                { "key": "terms[0]", "value": "No pets allowed", "type": "text" },
+                { "key": "terms[1]", "value": "Maintenance by tenant", "type": "text" },
+                { "key": "owner_signature", "type": "file", "src": "", "description": "Owner signature image (jpeg,png,jpg,gif,svg). Max 2MB." }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "create"]
+            },
+            "description": "Create a new rental contract.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Contracts (Owner)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/contracts?status=&status_group=&sort=desc&paginate=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contracts"],
+              "query": [
+                { "key": "status", "value": "", "description": "pending, active, declined, terminated, completed, terminating, not_started, delegate" },
+                { "key": "status_group", "value": "", "description": "active_contracts or inactive_contracts" },
+                { "key": "sort", "value": "desc" },
+                { "key": "paginate", "value": "10" }
+              ]
+            },
+            "description": "List ALL contracts where user is owner (direct + delegation).\n\n`status=delegate` → only contracts CURRENTLY managed by a delegate (`created_by_delegate_id` not null). After delegation termination, contract reverts to its actual status and leaves delegate bucket.\n\nOther status values filter all contracts by status.\n\n`counts.delegate` = count of currently delegate-managed contracts.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single Contract (Owner)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/contract?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract"],
+              "query": [{ "key": "id", "value": "1" }]
+            },
+            "description": "Get single contract detail as owner.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Contract",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "id", "value": "1", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/cancel",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "cancel"]
+            },
+            "description": "Cancel a pending contract.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        }
+      ],
+      "description": "Contract management from the owner perspective."
+    },
+    {
+      "name": "Contracts (Tenant)",
+      "item": [
+        {
+          "name": "Get All Contracts (Tenant)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/contracts/tenant?status=&status_group=&sort=desc&paginate=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contracts", "tenant"],
+              "query": [
+                { "key": "status", "value": "" },
+                { "key": "status_group", "value": "" },
+                { "key": "sort", "value": "desc" },
+                { "key": "paginate", "value": "10" }
+              ]
+            },
+            "description": "List all contracts where user is tenant.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single Contract (Tenant)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/tenant?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "tenant"],
+              "query": [{ "key": "id", "value": "1" }]
+            },
+            "description": "Get single contract as tenant.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Accept Contract",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "id", "value": "1", "type": "text" },
+                { "key": "tenant_signature", "type": "file", "src": "", "description": "Tenant signature image. Max 2MB." }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/tenant/accept",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "tenant", "accept"]
+            },
+            "description": "Accept a contract as tenant with signature.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Decline Contract",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "id", "value": "1", "type": "text" },
+                { "key": "reason", "value": "Terms not acceptable", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/tenant/decline",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "tenant", "decline"]
+            },
+            "description": "Decline a pending contract as tenant.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        }
+      ],
+      "description": "Contract management from the tenant perspective."
+    },
+    {
+      "name": "Contract Termination",
+      "item": [
+        {
+          "name": "Request Termination",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "id", "value": "1", "type": "text" },
+                { "key": "reason", "value": "Moving to another city", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/terminate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "terminate"]
+            },
+            "description": "Request contract termination.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Decide Termination",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "terminate_id", "value": "1", "type": "text" },
+                { "key": "accepted", "value": "1", "description": "1 = accept, 0 = reject", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/contract/decide-terminate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "contract", "decide-terminate"]
+            },
+            "description": "Accept or reject a termination request.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        }
+      ],
+      "description": "Contract termination workflow."
+    },
+    {
+      "name": "Certificates",
+      "item": [
+        {
+          "name": "Create Certificate Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/certificate/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "certificate", "create"]
+            },
+            "description": "Create a rental history certificate request.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Certificate Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/certificate/requests",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "certificate", "requests"]
+            },
+            "description": "Get all certificate requests.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Contract Certificate",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "contract_id", "value": "1", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/certificate/contract/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "certificate", "contract", "create"]
+            },
+            "description": "Create contract certificate request.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Contract Certificate Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/certificate/contract/requests?contract_id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "certificate", "contract", "requests"],
+              "query": [{ "key": "contract_id", "value": "1" }]
+            },
+            "description": "Get contract certificate requests.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        }
+      ],
+      "description": "Certificate management."
+    },
+    {
+      "name": "Translations",
+      "item": [
+        {
+          "name": "Get Translations",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/translations?locale=en",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "translations"],
+              "query": [{ "key": "locale", "value": "en" }]
+            },
+            "description": "Get all translations for a locale.\n\nNo authentication required."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Translation",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "key", "value": "welcome_message", "type": "text" },
+                { "key": "value", "value": "Welcome!", "type": "text" },
+                { "key": "locale", "value": "en", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/translation/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "translation", "create"]
+            },
+            "description": "Create or update a single translation.\n\nNo authentication required."
+          },
+          "response": []
+        },
+        {
+          "name": "Bulk Create Translations",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"locale\": \"en\",\n  \"keys\": [\n    { \"key\": \"greeting\", \"default\": \"Hello\" },\n    { \"key\": \"goodbye\", \"default\": \"Goodbye\" }\n  ]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/translations/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "translations", "create"]
+            },
+            "description": "Bulk create translations.\n\nNo authentication required."
+          },
+          "response": []
+        }
+      ],
+      "description": "Translation management."
+    },
+    {
+      "name": "Pages",
+      "item": [
+        {
+          "name": "Get All Pages",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/pages",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "pages"]
+            },
+            "description": "Get all CMS pages.\n\nNo authentication required."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Page by Slug",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/pages/privacy-policy",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "pages", "privacy-policy"]
+            },
+            "description": "Get a page by slug.\n\nNo authentication required."
+          },
+          "response": []
+        }
+      ],
+      "description": "CMS pages."
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/notifications?paginate=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "notifications"],
+              "query": [{ "key": "paginate", "value": "10" }]
+            },
+            "description": "Get user notifications.\n\nRequires: auth:sanctum, user"
+          },
+          "response": []
+        }
+      ],
+      "description": "User notifications."
+    },
+    {
+      "name": "Delegation - Owner",
+      "item": [
+        {
+          "name": "Check Delegate",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "phone_number", "value": "{{phone_number}}", "type": "text" },
+                { "key": "national_id", "value": "9901234567", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/delegation/check-delegate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegation", "check-delegate"]
+            },
+            "description": "Verify delegate user exists — requires BOTH phone_number AND national_id (privacy: no single-field lookup).\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Delegation",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "delegate_id", "value": "{{user_id}}", "type": "text" },
+                { "key": "delegate_type", "value": "lawyer", "description": "lawyer or individual", "type": "text" },
+                { "key": "bar_number", "value": "12345", "description": "Required if delegate_type=lawyer (4-10 digits)", "type": "text" },
+                { "key": "governorate_id", "value": "1", "type": "text" },
+                { "key": "district_id", "value": "1", "type": "text" },
+                { "key": "village_id", "value": "1", "type": "text" },
+                { "key": "plot_id", "value": "1", "type": "text" },
+                { "key": "neighborhood_id", "value": "1", "type": "text" },
+                { "key": "exact_location", "value": "Building 7, Floor 2", "type": "text" },
+                { "key": "asset_number", "value": "A-001", "type": "text" },
+                { "key": "asset_type_id", "value": "1", "type": "text" },
+                { "key": "clauses[0]", "value": "No subletting", "type": "text" },
+                { "key": "clauses[1]", "value": "Monthly report required", "type": "text" },
+                { "key": "owner_signature", "type": "file", "src": "", "description": "Owner signature image. Max 2MB." }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/delegation/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegation", "create"]
+            },
+            "description": "Create a new delegation (Wakala) — one property per delegation. To delegate another property, create a new delegation.\n\nClauses sent as simple string array: clauses[0], clauses[1].\n\nStatus starts `pending` → becomes `active` when delegate signs.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Delegations (Owner)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/delegations?status=&sort=desc&paginate=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegations"],
+              "query": [
+                { "key": "status", "value": "" },
+                { "key": "sort", "value": "desc" },
+                { "key": "paginate", "value": "10" }
+              ]
+            },
+            "description": "List all delegations where user is owner.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single Delegation (Owner)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/delegation?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegation"],
+              "query": [{ "key": "id", "value": "1" }]
+            },
+            "description": "Get single delegation detail as owner. Response includes:\n- `clauses` — all clauses\n- `contracts` — full contract history on this delegation\n- `current_contract` — active/pending/not_started contract if any\n- `terminate` — pending termination request if any\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Suspend Delegation",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "delegation_id", "value": "1", "type": "text" }]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/delegation/suspend",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegation", "suspend"]
+            },
+            "description": "Suspend an active delegation.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Reactivate Delegation",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "delegation_id", "value": "1", "type": "text" }]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/delegation/reactivate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegation", "reactivate"]
+            },
+            "description": "Reactivate a suspended delegation.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Request Termination (Owner)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "delegation_id", "value": "1", "type": "text" },
+                { "key": "reason", "value": "Owner managing directly", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/delegation/terminate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegation", "terminate"]
+            },
+            "description": "Two-sided termination. Creates `delegation_terminates` row with `owner_terminated=true`. Status → `terminating`.\n\nIf delegate already requested (`delegate_terminated=true`), this finalizes → `terminated`, active contracts reassigned to owner.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Decide Termination (Owner)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "delegation_id", "value": "1", "type": "text" },
+                { "key": "accepted", "value": "1", "description": "1 = accept, 0 = reject", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/delegation/decide-terminate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegation", "decide-terminate"]
+            },
+            "description": "Owner responds to delegate's pending termination request.\n\n- accepted=1 → finalize termination, contracts reassigned.\n- accepted=0 → reject, delegation returns to `active`.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        }
+      ],
+      "description": "Delegation (Wakala) - Owner side."
+    },
+    {
+      "name": "Delegation - Delegate",
+      "item": [
+        {
+          "name": "Get All Delegations (Delegate)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/delegate/delegations?status=&sort=desc&paginate=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegate", "delegations"],
+              "query": [
+                { "key": "status", "value": "" },
+                { "key": "sort", "value": "desc" },
+                { "key": "paginate", "value": "10" }
+              ]
+            },
+            "description": "List delegations where user is delegate.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single Delegation (Delegate)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/delegate/delegation?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegate", "delegation"],
+              "query": [{ "key": "id", "value": "1" }]
+            },
+            "description": "Get delegation detail as delegate. Response includes:\n- `clauses` — all clauses\n- `contracts` — full contract history on this delegation\n- `current_contract` — active/pending/not_started contract if any\n- `terminate` — pending termination request if any\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Sign Delegation (Delegate)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "delegation_id", "value": "1", "type": "text" },
+                { "key": "delegate_signature", "type": "file", "src": "" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/delegate/delegation/sign",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegate", "delegation", "sign"]
+            },
+            "description": "Delegate signs pending delegation. Status → `active`. Owner notified.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Decline Delegation (Delegate)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "delegation_id", "value": "1", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/delegate/delegation/decline",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegate", "delegation", "decline"]
+            },
+            "description": "Delegate refuses pending delegation. Status → `declined` (final). Owner notified.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Request Termination (Delegate)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "delegation_id", "value": "1", "type": "text" },
+                { "key": "reason", "value": "Stepping down", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/delegate/delegation/terminate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegate", "delegation", "terminate"]
+            },
+            "description": "Delegate requests termination. Status → `terminating`, owner notified. If owner already requested, finalizes.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Decide Termination (Delegate)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "delegation_id", "value": "1", "type": "text" },
+                { "key": "accepted", "value": "1", "description": "1 = accept, 0 = reject", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/delegate/delegation/decide-terminate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegate", "delegation", "decide-terminate"]
+            },
+            "description": "Delegate responds to owner's pending termination request.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Contract (via Delegation)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "delegation_id", "value": "1", "type": "text" },
+                { "key": "tenant_id", "value": "{{user_id}}", "type": "text" },
+                { "key": "type_id", "value": "1", "type": "text" },
+                { "key": "start_date", "value": "2026-05-01", "type": "text" },
+                { "key": "duration", "value": "12", "type": "text" },
+                { "key": "payment_term_id", "value": "1", "type": "text" },
+                { "key": "payment_amount", "value": "500", "type": "text" },
+                { "key": "terms[0]", "value": "No pets", "type": "text" },
+                { "key": "terms[1]", "value": "Maintenance by tenant", "type": "text" },
+                { "key": "delegate_signature", "type": "file", "src": "" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/delegate/contract/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegate", "contract", "create"]
+            },
+            "description": "Create contract via delegation. Property auto-populated from delegation record.\n\nDelegation must be `active`. Only ONE active/pending/not_started contract per delegation at a time.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Contract (Delegate)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "id", "value": "1", "description": "Contract ID", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/delegate/contract/cancel",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegate", "contract", "cancel"]
+            },
+            "description": "Cancel a pending contract delegate made. Only works if contract.status=`pending` AND parent delegation is `active`.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Request Contract Termination (Delegate)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "id", "value": "1", "description": "Contract ID", "type": "text" },
+                { "key": "reason", "value": "Tenant breach", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/delegate/contract/terminate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegate", "contract", "terminate"]
+            },
+            "description": "Delegate requests termination as owner-proxy on a contract they made. Sets `owner_terminated=true`. Tenant must accept/reject via standard contract decide-terminate endpoint.\n\nContract status must be `active` or `not_started`. Parent delegation must be `active`.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Decide Contract Termination (Delegate)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "terminate_id", "value": "1", "description": "Terminate row ID", "type": "text" },
+                { "key": "accepted", "value": "1", "description": "1 = accept, 0 = reject", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/user/delegate/contract/decide-terminate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegate", "contract", "decide-terminate"]
+            },
+            "description": "Delegate (as owner-proxy) responds to tenant's termination request on a contract they made.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get My Contracts (Delegate)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/delegate/contracts?status=&status_group=&sort=desc&paginate=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegate", "contracts"],
+              "query": [
+                { "key": "status", "value": "", "description": "pending, active, declined, terminated, completed, terminating, not_started" },
+                { "key": "status_group", "value": "", "description": "active_contracts or inactive_contracts" },
+                { "key": "sort", "value": "desc" },
+                { "key": "paginate", "value": "10" }
+              ]
+            },
+            "description": "List contracts delegate made. Response has `contracts` + `counts` bucket (pending, active, not_started, declined, terminated, completed, terminating).\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single Contract (Delegate)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" },
+              { "key": "Authorization", "value": "Bearer {{authorization_token}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/delegate/contract?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "delegate", "contract"],
+              "query": [{ "key": "id", "value": "1" }]
+            },
+            "description": "Get single contract created by delegate.\n\nRequires: auth:sanctum, user, verified"
+          },
+          "response": []
+        }
+      ],
+      "description": "Delegation (Wakala) - Delegate side."
+    },
+    {
+      "name": "FAQ Chat",
+      "item": [
+        {
+          "name": "Get FAQs",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" },
+              { "key": "Accept-Language", "value": "en", "type": "text" },
+              { "key": "X-API-TOKEN", "value": "{{X-API-TOKEN}}", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/faqs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "user", "faqs"]
+            },
+            "description": "Returns all active FAQ categories with their active questions and answers, sorted by sort_order.\n\nNo authentication required.\n\nChange Accept-Language to 'ar' to get Arabic content (same fields — question, question_ar, answer, answer_ar always returned).\n\nResponse shape:\n```json\n{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"General\",\n      \"name_ar\": \"عام\",\n      \"sort_order\": 0,\n      \"faqs\": [\n        {\n          \"id\": 1,\n          \"faq_category_id\": 1,\n          \"question\": \"How do I create a contract?\",\n          \"question_ar\": \"كيف أنشئ عقدًا؟\",\n          \"answer\": \"Go to Contracts > Create.\",\n          \"answer_ar\": \"اذهب إلى العقود > إنشاء.\",\n          \"sort_order\": 0\n        }\n      ]\n    }\n  ]\n}\n```"
+          },
+          "response": []
+        }
+      ],
+      "description": "FAQ Chat — predefined Q&A for the chat interface. Admin manages content via admin panel. No free-text input; mobile/web shows dropdown of questions from this endpoint."
+    },
+    {
+      "name": "Efawateer",
+      "item": [
+        {
+          "name": "Bill Pull",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/efawateer/billpull",
+              "host": ["{{base_url}}"],
+              "path": ["api", "efawateer", "billpull"]
+            },
+            "description": "Efawateer bill pull. Custom auth."
+          },
+          "response": []
+        },
+        {
+          "name": "Bill Pay",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/efawateer/billpay",
+              "host": ["{{base_url}}"],
+              "path": ["api", "efawateer", "billpay"]
+            },
+            "description": "Efawateer bill pay. Custom auth."
+          },
+          "response": []
+        }
+      ],
+      "description": "Efawateer payment gateway."
+    }
+  ]
+}

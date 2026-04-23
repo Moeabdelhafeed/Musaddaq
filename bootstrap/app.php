@@ -2,6 +2,8 @@
 
 use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\AdminSetLocaleMiddleware;
+use App\Http\Middleware\DelegateMiddleware;
+use App\Http\Middleware\DelegationOwnerMiddleware;
 use App\Http\Middleware\OtpVerifiedMiddleware;
 use App\Http\Middleware\RateLimiterMiddleware;
 use App\Http\Middleware\SetLocaleMiddleware;
@@ -35,6 +37,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'user' => UserMiddleware::class,
             'verified' => VerifiedMiddleware::class,
             'otp' => OtpVerifiedMiddleware::class,
+            'delegate' => DelegateMiddleware::class,
+            'delegation.owner' => DelegationOwnerMiddleware::class,
         ]);
 
         $middleware->web(append:[

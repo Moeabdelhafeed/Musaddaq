@@ -22,6 +22,9 @@ use App\Http\Controllers\User\Certificate\CertificateController;
 use App\Http\Controllers\User\Contract\ContactCertificateController;
 use App\Http\Controllers\User\Pages\PagesController;
 use App\Http\Controllers\User\Translations\TranslationsController;
+use App\Http\Controllers\User\Delegation\DelegationController;
+use App\Http\Controllers\User\Delegation\DelegateController;
+use App\Http\Controllers\User\Faq\FaqController as UserFaqController;
 use App\Http\Middleware\SetLocaleMiddleware;
 use App\Http\Middleware\XApiTokenMiddlleware;
 use Illuminate\Http\Request;
@@ -118,9 +121,36 @@ Route::group(['prefix' => 'user'], function () {
     // notifications
     Route::get('/notifications', [NotificationController::class, 'getNotifications'])->middleware(['auth:sanctum', 'user']);
 
+    // faqs
+    Route::get('/faqs', [UserFaqController::class, 'getFaqs']);
+
     // account deletion
     Route::get('/show-delete-account', [UserAuthController::class, 'showDeleteAccount']);
     Route::post('/delete-account', [UserAuthController::class, 'deleteAccount'])->middleware(['auth:sanctum', 'user']);
+
+    // ===== Delegation (Wakala) - Owner Side =====
+    Route::get('/delegations', [DelegationController::class, 'getDelegations'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::get('/delegation', [DelegationController::class, 'getDelegation'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::post('/delegation/create', [DelegationController::class, 'createDelegation'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::post('/delegation/suspend', [DelegationController::class, 'suspendDelegation'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::post('/delegation/reactivate', [DelegationController::class, 'reactivateDelegation'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::post('/delegation/terminate', [DelegationController::class, 'terminateDelegation'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::post('/delegation/decide-terminate', [DelegationController::class, 'decideTerminateDelegation'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::post('/delegation/check-delegate', [DelegationController::class, 'checkDelegate'])->middleware(['auth:sanctum', 'user', 'verified']);
+
+    // ===== Delegation (Wakala) - Delegate Side =====
+    Route::get('/delegate/delegations', [DelegateController::class, 'getDelegations'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::get('/delegate/delegation', [DelegateController::class, 'getDelegation'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::post('/delegate/delegation/sign', [DelegateController::class, 'signDelegation'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::post('/delegate/delegation/decline', [DelegateController::class, 'declineDelegation'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::post('/delegate/delegation/terminate', [DelegateController::class, 'terminateDelegation'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::post('/delegate/delegation/decide-terminate', [DelegateController::class, 'decideTerminateDelegation'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::post('/delegate/contract/create', [DelegateController::class, 'createContract'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::post('/delegate/contract/cancel', [DelegateController::class, 'cancelContract'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::post('/delegate/contract/terminate', [DelegateController::class, 'terminateContract'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::post('/delegate/contract/decide-terminate', [DelegateController::class, 'decideTerminateContract'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::get('/delegate/contracts', [DelegateController::class, 'getContracts'])->middleware(['auth:sanctum', 'user', 'verified']);
+    Route::get('/delegate/contract', [DelegateController::class, 'getContract'])->middleware(['auth:sanctum', 'user', 'verified']);
 
 });
 
